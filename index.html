@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Spudkoo — Reclaim your attention. Rebuild your habits.</title>
+<meta name="description" content="Spudkoo helps teens build healthy device habits and intentional media consumption through peer communities, workshops, and self-awareness tools." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#F7F4EE;
+  --surface:#FFFFFF;
+  --text:#1A1B2E;
+  --muted:#6B6F88;
+  --primary:#6C5CE7;
+  --primary-ink:#3F2DAE;
+  --secondary:#00D9A3;
+  --accent:#FFB547;
+  --donate:#FF5A8C;
+  --donate-ink:#C8316C;
+  --border:rgba(26,27,46,.08);
+  --shadow-sm:0 4px 14px rgba(26,27,46,.06);
+  --shadow-md:0 18px 40px rgba(26,27,46,.10);
+  --shadow-lg:0 30px 80px rgba(108,92,231,.18);
+  --radius-sm:14px;
+  --radius:20px;
+  --radius-lg:28px;
+  --font-h:"Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-b:"Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font-b);
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+h1,h2,h3,h4{font-family:var(--font-h);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(2.3rem, 5.5vw, 4.2rem)}
+h2{font-size:clamp(1.9rem, 3.8vw, 3rem)}
+h3{font-size:1.35rem}
+p{margin:0 0 1em}
+
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* === NAVIGATION === */
+.nav{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:saturate(180%) blur(18px);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);
+  background:rgba(247,244,238,.78);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-h);font-weight:700;font-size:1.25rem}
+.brand-mark{width:36px;height:36px}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{
+  padding:10px 16px;border-radius:999px;font-weight:500;font-size:.95rem;
+  transition:background .2s, color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:rgba(108,92,231,.10);color:var(--primary-ink);outline:none}
+.nav-links a.cta-donate{
+  background:var(--donate);color:#fff;font-weight:600;
+  padding:11px 22px;
+  box-shadow:0 8px 22px rgba(255,90,140,.35);
+}
+.nav-links a.cta-donate:hover{background:var(--donate-ink);transform:translateY(-1px)}
+.nav-toggle{display:none;background:transparent;border:0;cursor:pointer;padding:8px}
+.nav-toggle svg{width:28px;height:28px;color:var(--text)}
+
+/* === BUTTONS === */
+.btn{
+  display:inline-flex;align-items:center;gap:.5em;
+  padding:14px 26px;border-radius:999px;
+  font-family:var(--font-h);font-weight:600;font-size:1rem;
+  cursor:pointer;border:0;
+  transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 12px 28px rgba(108,92,231,.35)}
+.btn-primary:hover{background:var(--primary-ink);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--text);border:1.5px solid var(--border)}
+.btn-ghost:hover{background:rgba(26,27,46,.04);border-color:var(--text)}
+.btn-donate{background:var(--donate);color:#fff;box-shadow:0 14px 30px rgba(255,90,140,.38)}
+.btn-donate:hover{background:var(--donate-ink);transform:translateY(-2px)}
+
+/* === HERO === */
+.hero{
+  position:relative;
+  padding:80px 0 120px;
+  overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 14px;border-radius:999px;
+  background:rgba(108,92,231,.12);color:var(--primary-ink);
+  font-weight:600;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;
+  margin-bottom:22px;
+}
+.hero-tag .dot{width:8px;height:8px;border-radius:50%;background:var(--secondary)}
+.hero h1 span{color:var(--primary);position:relative;white-space:nowrap}
+.hero h1 span::after{
+  content:"";position:absolute;left:0;right:0;bottom:.05em;height:.18em;
+  background:var(--accent);opacity:.55;z-index:-1;border-radius:4px;
+}
+.hero-lede{font-size:1.18rem;color:var(--muted);max-width:560px;margin-bottom:32px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+.hero-stats{display:flex;gap:32px;margin-top:50px;flex-wrap:wrap}
+.hero-stat .num{font-family:var(--font-h);font-size:2rem;font-weight:700;color:var(--text)}
+.hero-stat .lbl{font-size:.88rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+
+.hero-art{position:relative;height:520px}
+.hero-art .blob{
+  position:absolute;inset:0;border-radius:48% 52% 60% 40% / 50% 40% 60% 50%;
+  background:linear-gradient(135deg, #B5ABFF 0%, #6C5CE7 60%, #4B3EB8 100%);
+  filter:blur(2px);
+  animation:blobFloat 14s ease-in-out infinite;
+  box-shadow:var(--shadow-lg);
+}
+@keyframes blobFloat{
+  0%,100%{border-radius:48% 52% 60% 40% / 50% 40% 60% 50%;transform:translateY(0)}
+  50%{border-radius:60% 40% 45% 55% / 55% 60% 40% 45%;transform:translateY(-14px)}
+}
+.hero-art .phone{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-6deg);
+  width:230px;height:430px;border-radius:38px;
+  background:linear-gradient(180deg,#1A1B2E,#3a3b56);
+  border:6px solid #0c0d18;
+  box-shadow:0 30px 60px rgba(0,0,0,.30);
+  overflow:hidden;
+}
+.hero-art .phone-screen{
+  position:absolute;inset:8px;border-radius:30px;
+  background:linear-gradient(180deg,#F7F4EE,#fff);
+  padding:24px 18px;
+  display:flex;flex-direction:column;gap:14px;
+}
+.hero-art .ps-time{font-family:var(--font-h);font-weight:700;font-size:.85rem;color:var(--text);text-align:center}
+.hero-art .ps-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px;box-shadow:var(--shadow-sm)}
+.hero-art .ps-card h4{font-size:.78rem;margin:0 0 6px;font-family:var(--font-h)}
+.hero-art .ps-card .bar{height:8px;border-radius:99px;background:#EEE9DF;overflow:hidden}
+.hero-art .ps-card .bar > i{display:block;height:100%;border-radius:99px;background:var(--secondary)}
+.hero-art .ps-card .row{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted);margin-bottom:4px}
+.hero-art .ps-streak{
+  background:linear-gradient(135deg,#FFE3B0,#FFB547);
+  color:#5C3A00;border-radius:14px;padding:12px;text-align:center;
+}
+.hero-art .ps-streak strong{font-family:var(--font-h);font-size:1.4rem;display:block}
+.hero-art .float{
+  position:absolute;background:#fff;border-radius:18px;
+  box-shadow:var(--shadow-md);padding:12px 16px;display:flex;align-items:center;gap:10px;
+  font-size:.85rem;font-weight:600;
+  animation:bobUp 5s ease-in-out infinite;
+}
+.hero-art .f1{top:30px;left:-20px;color:var(--primary-ink)}
+.hero-art .f2{bottom:60px;right:-10px;color:#0B6A52;animation-delay:1.4s}
+.hero-art .float .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:#fff}
+.hero-art .f1 .ic{background:var(--primary)}
+.hero-art .f2 .ic{background:var(--secondary)}
+@keyframes bobUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* === SECTION SCAFFOLD === */
+section{padding:90px 0;position:relative}
+.eyebrow{
+  display:inline-block;
+  font-family:var(--font-h);font-weight:600;font-size:.82rem;
+  letter-spacing:.16em;text-transform:uppercase;
+  color:var(--primary);margin-bottom:14px;
+}
+.section-head{max-width:760px;margin-bottom:54px}
+.section-head p{color:var(--muted);font-size:1.1rem}
+
+/* === PROBLEM === */
+.problem{background:linear-gradient(180deg,var(--bg) 0%, #efe9dd 100%)}
+.problem-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+.problem-stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.problem-stat{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow-sm);
+}
+.problem-stat .big{font-family:var(--font-h);font-size:2.2rem;font-weight:700;color:var(--primary);line-height:1}
+.problem-stat .desc{color:var(--muted);font-size:.92rem;margin-top:8px}
+
+.problem-card{
+  background:var(--surface);border-radius:var(--radius-lg);padding:36px;
+  border:1px solid var(--border);box-shadow:var(--shadow-md);
+  position:relative;overflow:hidden;
+}
+.problem-card::before{
+  content:"";position:absolute;top:-40px;right:-40px;width:160px;height:160px;
+  border-radius:50%;background:radial-gradient(circle, rgba(255,181,71,.35), transparent 70%);
+}
+.problem-card ul{padding-left:0;list-style:none;margin:14px 0 0}
+.problem-card li{
+  display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);
+}
+.problem-card li:last-child{border-bottom:0}
+.problem-card li .check{
+  flex:0 0 28px;height:28px;border-radius:8px;background:rgba(255,90,140,.15);
+  color:var(--donate);display:grid;place-items:center;font-weight:700;
+}
+.problem-card li span{color:var(--text);font-weight:500}
+
+/* === EVOLUTION === */
+.evolution{background:var(--surface)}
+.evolution-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.timeline{position:relative;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:3px;background:linear-gradient(180deg,var(--primary),var(--secondary));border-radius:2px}
+.t-step{position:relative;padding-bottom:26px}
+.t-step:last-child{padding-bottom:0}
+.t-step::before{
+  content:"";position:absolute;left:-30px;top:6px;width:19px;height:19px;border-radius:50%;
+  background:var(--surface);border:3px solid var(--primary);
+}
+.t-step h4{font-family:var(--font-h);margin-bottom:4px}
+.t-step .when{font-size:.85rem;color:var(--primary);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.t-step p{color:var(--muted);margin:0}
+
+.evolution-quote{
+  background:linear-gradient(135deg,#EEE9FF,#fff);
+  border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:38px;position:relative;box-shadow:var(--shadow-md);
+}
+.evolution-quote::before{
+  content:"\201C";position:absolute;top:-8px;left:22px;
+  font-family:var(--font-h);font-size:6rem;color:var(--primary);opacity:.25;line-height:1;
+}
+.evolution-quote p{font-family:var(--font-h);font-size:1.4rem;line-height:1.4;margin-bottom:18px;color:var(--text)}
+.evolution-quote .who{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.92rem}
+.evolution-quote .who .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;display:grid;place-items:center;font-weight:700;font-family:var(--font-h)}
+
+/* === PROGRAMS === */
+.programs{background:var(--bg)}
+.programs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.program{
+  background:var(--surface);border-radius:var(--radius-lg);overflow:hidden;
+  border:1px solid var(--border);
+  transition:transform .25s ease, box-shadow .25s ease;
+  display:flex;flex-direction:column;
+}
+.program:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.program .imgwrap{aspect-ratio:16/10;overflow:hidden;background:#EEE9DF}
+.program .imgwrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.program:hover .imgwrap img{transform:scale(1.06)}
+.program-body{padding:24px 24px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.program-tag{
+  align-self:flex-start;font-family:var(--font-h);font-weight:600;font-size:.74rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:6px 12px;border-radius:99px;
+  background:rgba(108,92,231,.12);color:var(--primary-ink);
+}
+.program h3{margin:0;font-size:1.3rem}
+.program p{color:var(--muted);font-size:.96rem;margin:0}
+
+/* === IMPACT === */
+.impact{background:var(--text);color:#fff;border-radius:0;position:relative;overflow:hidden}
+.impact::before{
+  content:"";position:absolute;top:-100px;right:-100px;width:400px;height:400px;
+  background:radial-gradient(circle, rgba(108,92,231,.35), transparent 70%);
+  pointer-events:none;
+}
+.impact .eyebrow{color:var(--accent)}
+.impact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative}
+.impact h2{color:#fff}
+.impact .lede{color:rgba(255,255,255,.78);font-size:1.1rem}
+.impact-numbers{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+.impact-num{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);
+  border-radius:var(--radius);padding:24px;
+}
+.impact-num .big{font-family:var(--font-h);font-size:2.4rem;font-weight:700;color:var(--accent);line-height:1}
+.impact-num .lbl{margin-top:8px;color:rgba(255,255,255,.7);font-size:.92rem}
+
+.impact-img{
+  position:relative;border-radius:var(--radius-lg);overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.4);
+  aspect-ratio:4/5;
+}
+.impact-img img{width:100%;height:100%;object-fit:cover}
+.impact-img .overlay{
+  position:absolute;left:18px;right:18px;bottom:18px;
+  background:rgba(247,244,238,.94);color:var(--text);
+  backdrop-filter:blur(10px);
+  border-radius:var(--radius);padding:18px 20px;
+  display:flex;align-items:center;gap:14px;
+}
+.impact-img .overlay .pop{width:46px;height:46px;border-radius:14px;background:var(--secondary);display:grid;place-items:center;color:#fff;font-family:var(--font-h);font-weight:700;font-size:1.2rem}
+.impact-img .overlay .meta strong{display:block;font-family:var(--font-h)}
+.impact-img .overlay .meta span{font-size:.85rem;color:var(--muted)}
+
+/* === FOUNDER === */
+.founder{background:var(--bg)}
+.founder-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+.founder-portrait{
+  position:relative;border-radius:var(--radius-lg);
+  background:linear-gradient(135deg,#FFE3B0,#FFB547 60%,#E89313);
+  aspect-ratio:1;display:grid;place-items:center;
+  box-shadow:var(--shadow-md);overflow:hidden;
+}
+.founder-portrait .avatar-svg{width:78%;height:78%}
+.founder-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.founder h2{margin-bottom:8px}
+.founder .role{color:var(--primary);font-weight:600;margin-bottom:18px;font-family:var(--font-h)}
+.founder p{color:var(--text)}
+.founder .meta-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{padding:8px 14px;border-radius:99px;background:var(--surface);border:1px solid var(--border);font-size:.88rem;font-weight:500;color:var(--text)}
+
+/* === CONTACT === */
+.contact{background:var(--surface)}
+.contact-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:60px;align-items:start}
+.contact-info p{color:var(--muted)}
+.contact-info .email-box{
+  margin-top:24px;display:inline-flex;align-items:center;gap:12px;
+  padding:16px 20px;border-radius:var(--radius);
+  background:linear-gradient(135deg,rgba(108,92,231,.10),rgba(0,217,163,.10));
+  border:1px solid var(--border);font-family:var(--font-h);font-weight:600;
+}
+.contact-info .email-box .ic{width:36px;height:36px;border-radius:10px;background:var(--primary);color:#fff;display:grid;place-items:center}
+
+form.contact-form{
+  background:var(--bg);border-radius:var(--radius-lg);
+  padding:32px;border:1px solid var(--border);box-shadow:var(--shadow-sm);
+}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:600;margin-bottom:8px;font-size:.92rem}
+.field input,.field textarea,.field select{
+  width:100%;padding:14px 16px;border-radius:14px;
+  border:1.5px solid var(--border);background:var(--surface);color:var(--text);
+  font-family:var(--font-b);font-size:1rem;
+  transition:border .2s, box-shadow .2s;
+}
+.field input:focus,.field textarea:focus,.field select:focus{
+  outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(108,92,231,.15);
+}
+.field textarea{resize:vertical;min-height:120px}
+.field .err{display:none;color:var(--donate-ink);font-size:.85rem;margin-top:6px}
+.field.invalid input,.field.invalid textarea{border-color:var(--donate)}
+.field.invalid .err{display:block}
+
+.toast{
+  position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(120%);
+  background:var(--text);color:#fff;
+  padding:14px 22px;border-radius:99px;font-weight:600;
+  box-shadow:0 14px 40px rgba(0,0,0,.30);
+  display:flex;align-items:center;gap:10px;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  z-index:100;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast .ic{width:24px;height:24px;border-radius:50%;background:var(--secondary);color:#fff;display:grid;place-items:center;font-weight:700}
+
+/* === DONATE === */
+.donate-section{
+  background:linear-gradient(135deg, #FFE3EE 0%, #F7F4EE 50%, #E5DFFF 100%);
+  position:relative;overflow:hidden;
+}
+.donate-section::before{
+  content:"";position:absolute;top:-150px;left:-100px;width:400px;height:400px;
+  background:radial-gradient(circle, rgba(255,90,140,.20), transparent 70%);
+}
+.donate-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;position:relative}
+.donate-section h2 span{color:var(--donate)}
+.donate-section .lede{color:var(--muted);font-size:1.1rem;margin-bottom:30px}
+.donate-card{
+  background:var(--surface);border-radius:var(--radius-lg);padding:34px;
+  box-shadow:var(--shadow-lg);border:1px solid var(--border);
+}
+.donate-card h3{margin-bottom:6px}
+.donate-card .sub{color:var(--muted);margin-bottom:22px;font-size:.95rem}
+.amount-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.amount{
+  padding:14px 6px;text-align:center;border-radius:14px;
+  border:1.5px solid var(--border);background:var(--bg);
+  cursor:pointer;font-family:var(--font-h);font-weight:600;
+  transition:border .2s, background .2s, color .2s;
+}
+.amount:hover{border-color:var(--donate)}
+.amount.active{background:var(--donate);color:#fff;border-color:var(--donate)}
+.custom-amount{margin-bottom:18px}
+.donate-card .btn-donate{width:100%;justify-content:center;padding:16px}
+.donate-perks{margin-top:18px;display:flex;flex-direction:column;gap:8px;color:var(--muted);font-size:.88rem}
+.donate-perks .row{display:flex;align-items:center;gap:8px}
+.donate-perks .check{color:var(--secondary);font-weight:700}
+
+/* === MODAL === */
+.modal-back{
+  position:fixed;inset:0;background:rgba(26,27,46,.55);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;z-index:200;padding:24px;
+}
+.modal-back.show{display:flex}
+.modal{
+  background:var(--surface);border-radius:var(--radius-lg);padding:36px;
+  max-width:440px;width:100%;text-align:center;
+  box-shadow:0 40px 90px rgba(0,0,0,.30);
+  animation:popIn .35s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes popIn{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.modal .heart{
+  width:70px;height:70px;margin:0 auto 18px;border-radius:50%;
+  background:rgba(255,90,140,.15);display:grid;place-items:center;color:var(--donate);
+}
+.modal h3{font-size:1.6rem;margin-bottom:8px}
+.modal p{color:var(--muted)}
+.modal .btn{margin-top:18px}
+
+/* === FOOTER === */
+footer{background:var(--text);color:rgba(255,255,255,.74);padding:60px 0 30px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:38px}
+footer .brand{color:#fff}
+footer h5{font-family:var(--font-h);color:#fff;font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}
+footer p{font-size:.95rem}
+footer ul{padding:0;list-style:none;margin:0;display:flex;flex-direction:column;gap:10px}
+footer ul a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.10);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.86rem}
+.footer-bottom a:hover{color:#fff}
+
+/* === ANIMATIONS === */
+[data-animate]{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+[data-animate].in{opacity:1;transform:none}
+[data-animate].delay-1{transition-delay:.1s}
+[data-animate].delay-2{transition-delay:.2s}
+[data-animate].delay-3{transition-delay:.3s}
+
+/* === RESPONSIVE === */
+@media (max-width:980px){
+  .hero-grid,.problem-grid,.evolution-grid,.impact-grid,.founder-grid,.contact-grid,.donate-grid{grid-template-columns:1fr;gap:40px}
+  .hero{padding:48px 0 70px}
+  .hero-art{height:440px;order:-1}
+  .programs-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  section{padding:64px 0}
+}
+@media (max-width:640px){
+  .nav-links a:not(.cta-donate){display:none}
+  .nav-toggle{display:block}
+  .nav.menu-open .nav-links{
+    position:absolute;top:64px;left:16px;right:16px;
+    flex-direction:column;align-items:stretch;
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:14px;box-shadow:var(--shadow-md);
+  }
+  .nav.menu-open .nav-links a:not(.cta-donate){display:block;text-align:center}
+  .programs-grid{grid-template-columns:1fr}
+  .problem-stats,.impact-numbers,.amount-row{grid-template-columns:1fr 1fr}
+  .hero-stats{gap:20px}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-art{height:380px}
+  .hero-art .phone{width:200px;height:380px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  [data-animate]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ====== NAV ====== -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#home" aria-label="Spudkoo home">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="bgrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#6C5CE7"/>
+            <stop offset="100%" stop-color="#00D9A3"/>
+          </linearGradient>
+        </defs>
+        <rect x="3" y="3" width="42" height="42" rx="13" fill="url(#bgrad)"/>
+        <circle cx="18" cy="22" r="4" fill="#fff"/>
+        <circle cx="30" cy="22" r="4" fill="#fff"/>
+        <path d="M16 31 Q24 38 32 31" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      </svg>
+      Spudkoo
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#evolution">About Us</a>
+      <a href="#contact">Contact</a>
+      <a href="#donate" class="cta-donate">Donate</a>
+    </div>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" id="navToggle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ====== HERO / HOME ====== -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-tag" data-animate><span class="dot"></span> A teen-led movement</div>
+      <h1 data-animate>Reclaim your <span>attention</span>. Rebuild your habits.</h1>
+      <p class="hero-lede" data-animate class="delay-1">
+        Spudkoo helps teens take back the time, focus, and self-trust they lose to endless scrolling — through peer-led workshops, habit tools designed by teens for teens, and conversations that don't feel like lectures.
+      </p>
+      <div class="hero-actions" data-animate>
+        <a href="#programs" class="btn btn-primary">See our programs
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#evolution" class="btn btn-ghost">Read our story</a>
+      </div>
+      <div class="hero-stats" data-animate>
+        <div class="hero-stat"><div class="num">2,400+</div><div class="lbl">Teens reached</div></div>
+        <div class="hero-stat"><div class="num">38</div><div class="lbl">Partner schools</div></div>
+        <div class="hero-stat"><div class="num">14 hrs</div><div class="lbl">Avg. weekly screen drop</div></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="ps-time">9:42 — Tuesday</div>
+          <div class="ps-card">
+            <div class="row"><span>Screen time</span><span>2h 14m</span></div>
+            <div class="bar"><i style="width:34%"></i></div>
+          </div>
+          <div class="ps-card">
+            <div class="row"><span>Offline minutes</span><span>+86</span></div>
+            <div class="bar"><i style="width:72%;background:#6C5CE7"></i></div>
+          </div>
+          <div class="ps-streak">
+            <strong>7 day streak</strong>
+            Phone-Free Sunday completed
+          </div>
+        </div>
+      </div>
+      <div class="float f1">
+        <div class="ic">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4L19 6"/></svg>
+        </div>
+        Habit logged
+      </div>
+      <div class="float f2">
+        <div class="ic">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg>
+        </div>
+        +2 hrs reclaimed
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PROBLEM ====== -->
+<section class="problem" id="problem" aria-labelledby="problem-title">
+  <div class="container problem-grid">
+    <div>
+      <span class="eyebrow" data-animate>The problem</span>
+      <h2 id="problem-title" data-animate>Algorithms were never designed with teen attention in mind.</h2>
+      <p data-animate>
+        The average American teen spends more than seven hours a day on screens outside of schoolwork. They didn't choose that — they were handed devices in middle school and apps engineered to be impossible to put down. Spudkoo started because telling teens to "just use it less" doesn't work. They need tools, language, and peer support built around how they actually live.
+      </p>
+      <div class="problem-stats">
+        <div class="problem-stat" data-animate>
+          <div class="big">7.2h</div>
+          <div class="desc">Daily recreational screen time, ages 13–18</div>
+        </div>
+        <div class="problem-stat" data-animate class="delay-1">
+          <div class="big">62%</div>
+          <div class="desc">Of teens say they want to use their phone less</div>
+        </div>
+        <div class="problem-stat" data-animate class="delay-2">
+          <div class="big">3 in 5</div>
+          <div class="desc">Lose sleep to late-night scrolling at least weekly</div>
+        </div>
+        <div class="problem-stat" data-animate class="delay-3">
+          <div class="big">4×</div>
+          <div class="desc">More likely to feel anxious after 5+ hrs daily use</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="problem-card" data-animate>
+      <h3>What teens tell us they're struggling with</h3>
+      <ul>
+        <li><span class="check">!</span><span>Picking up the phone before they're even fully awake.</span></li>
+        <li><span class="check">!</span><span>Losing two-hour windows to apps they don't even like.</span></li>
+        <li><span class="check">!</span><span>Comparing themselves to feeds optimized to make them feel behind.</span></li>
+        <li><span class="check">!</span><span>Wanting to read, draw, or move — but defaulting to a screen.</span></li>
+        <li><span class="check">!</span><span>Feeling judged for being on their phone but lectured about quitting.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ====== EVOLUTION / ABOUT ====== -->
+<section class="evolution" id="evolution" aria-labelledby="evolution-title">
+  <div class="container evolution-grid">
+    <div>
+      <span class="eyebrow" data-animate>From project to movement</span>
+      <h2 id="evolution-title" data-animate>How a high school side project became Spudkoo.</h2>
+      <p data-animate>
+        Spudkoo began as a small experiment: a habit tracker built by a teen, for teens, that didn't shame anyone for using their phone. It worked. Friends asked for accounts. Teachers asked for classroom versions. Today, Spudkoo is a nonprofit running peer-led programs in schools across the region — combining the original tool with workshops, parent kits, and community challenges.
+      </p>
+
+      <div class="timeline" data-animate>
+        <div class="t-step">
+          <div class="when">2023 — The spark</div>
+          <h4>A frustrated sophomore builds a tracker</h4>
+          <p>Aden ships the first Spudkoo prototype — a screen-time journal that focuses on offline wins instead of phone shaming.</p>
+        </div>
+        <div class="t-step">
+          <div class="when">2024 — Pilot</div>
+          <h4>Three classrooms, one big surprise</h4>
+          <p>Teachers report measurable changes in focus and sleep. Students start asking for evening "phone parking" rituals.</p>
+        </div>
+        <div class="t-step">
+          <div class="when">2025 — Nonprofit launch</div>
+          <h4>Spudkoo opens its doors</h4>
+          <p>The team formalizes as a youth-led nonprofit, raises seed support, and trains the first cohort of peer facilitators.</p>
+        </div>
+        <div class="t-step">
+          <div class="when">Now</div>
+          <h4>Programs in 38 partner schools</h4>
+          <p>From Scroll Audit Workshops to Phone-Free Sundays, Spudkoo runs six core programs designed and refined by teens.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="evolution-quote" data-animate class="delay-1">
+      <p>We didn't build Spudkoo to make teens feel guilty about their phones. We built it so teens stop feeling alone with the problem.</p>
+      <div class="who">
+        <div class="avatar">AL</div>
+        <div>
+          <strong>Aden Li</strong><br/>
+          Founder, Spudkoo
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PROGRAMS ====== -->
+<section class="programs" id="programs" aria-labelledby="programs-title">
+  <div class="container">
+    <div class="section-head" data-animate>
+      <span class="eyebrow">What we run</span>
+      <h2 id="programs-title">Six programs. All designed by teens, refined by teens.</h2>
+      <p>Every Spudkoo program is co-developed with our youth advisory board and piloted in real classrooms before it ships. We measure success in hours reclaimed, sleep recovered, and conversations started.</p>
+    </div>
+
+    <div class="programs-grid">
+      <article class="program" data-animate>
+        <div class="imgwrap"><img src="assets/program1.jpg" alt="Teenagers playing outside in the sun" loading="lazy"/></div>
+        <div class="program-body">
+          <span class="program-tag">Community ritual</span>
+          <h3>Phone-Free Sundays</h3>
+          <p>Peer-led weekly circles where teens park their phones, eat together, and rebuild the muscles of unstructured time.</p>
+        </div>
+      </article>
+
+      <article class="program" data-animate class="delay-1">
+        <div class="imgwrap"><img src="assets/program2.jpg" alt="Teen journaling at a desk with notebook" loading="lazy"/></div>
+        <div class="program-body">
+          <span class="program-tag">Tool kit</span>
+          <h3>Spudkoo Habit Cards</h3>
+          <p>A printable deck teens use to log offline wins, micro-challenges, and reflection prompts — no app required.</p>
+        </div>
+      </article>
+
+      <article class="program" data-animate class="delay-2">
+        <div class="imgwrap"><img src="assets/program3.jpg" alt="High school students discussing in a classroom" loading="lazy"/></div>
+        <div class="program-body">
+          <span class="program-tag">Workshop</span>
+          <h3>Scroll Audit Lab</h3>
+          <p>Teens analyze their own feeds, identify recommendation patterns, and decide which accounts and apps still earn their time.</p>
+        </div>
+      </article>
+
+      <article class="program" data-animate>
+        <div class="imgwrap"><img src="assets/program4.jpg" alt="Teenager sleeping peacefully in bedroom" loading="lazy"/></div>
+        <div class="program-body">
+          <span class="program-tag">21-day challenge</span>
+          <h3>Sleep &amp; Screens Sprint</h3>
+          <p>A three-week classroom challenge connecting late-night phone use to mood, energy, and grades — measured by teens themselves.</p>
+        </div>
+      </article>
+
+      <article class="program" data-animate class="delay-1">
+        <div class="imgwrap"><img src="assets/program5.jpg" alt="Young creator filming with smartphone on tripod" loading="lazy"/></div>
+        <div class="program-body">
+          <span class="program-tag">Studio program</span>
+          <h3>Creator vs. Consumer</h3>
+          <p>Hands-on labs that flip teens from passive consumers to makers — short films, zines, and side projects that replace scrolling time.</p>
+        </div>
+      </article>
+
+      <article class="program" data-animate class="delay-2">
+        <div class="imgwrap"><img src="assets/program6.jpg" alt="Parent and teenager talking at kitchen table" loading="lazy"/></div>
+        <div class="program-body">
+          <span class="program-tag">Family kit</span>
+          <h3>Parent + Teen Talk Kits</h3>
+          <p>Conversation scripts and shared agreements that replace phone confiscation with mutual boundaries and trust.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ====== IMPACT ====== -->
+<section class="impact" id="impact" aria-labelledby="impact-title">
+  <div class="container impact-grid">
+    <div>
+      <span class="eyebrow" data-animate>Impact</span>
+      <h2 id="impact-title" data-animate>The change we measure — and the change teens describe.</h2>
+      <p class="lede" data-animate>
+        Spudkoo doesn't just track downloads or sign-ups. We track real shifts: hours moved off screens and into life, conversations that didn't happen before, and the slow rebuilding of trust between teens and the adults in their corner.
+      </p>
+      <div class="impact-numbers">
+        <div class="impact-num" data-animate><div class="big">2,400+</div><div class="lbl">Teens enrolled in programs</div></div>
+        <div class="impact-num" data-animate class="delay-1"><div class="big">38</div><div class="lbl">Schools running Spudkoo</div></div>
+        <div class="impact-num" data-animate class="delay-2"><div class="big">14 hrs</div><div class="lbl">Average weekly screen reduction</div></div>
+        <div class="impact-num" data-animate class="delay-3"><div class="big">87%</div><div class="lbl">Of teens report better sleep</div></div>
+      </div>
+    </div>
+
+    <div class="impact-img" data-animate class="delay-1">
+      <img src="assets/impact.jpg" alt="Diverse group of teens smiling together"/>
+      <div class="overlay">
+        <div class="pop">+86</div>
+        <div class="meta">
+          <strong>Offline minutes this week</strong>
+          <span>Average across Cohort 12</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOUNDER ====== -->
+<section class="founder" id="founder" aria-labelledby="founder-title">
+  <div class="container founder-grid">
+    <div class="founder-portrait" id="founderPortrait" aria-hidden="true">
+      <svg class="avatar-svg" viewBox="0 0 200 200" id="founderAvatar">
+        <defs>
+          <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3D2C1F"/>
+            <stop offset="1" stop-color="#1F1207"/>
+          </linearGradient>
+        </defs>
+        <circle cx="100" cy="100" r="100" fill="#FFD79B"/>
+        <path d="M40 110 Q100 30 160 110 L160 80 Q100 0 40 80 Z" fill="url(#hairGrad)"/>
+        <circle cx="100" cy="118" r="48" fill="#F4C78B"/>
+        <circle cx="84" cy="116" r="3.5" fill="#1A1B2E"/>
+        <circle cx="116" cy="116" r="3.5" fill="#1A1B2E"/>
+        <path d="M88 138 Q100 148 112 138" stroke="#1A1B2E" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path d="M68 180 Q100 158 132 180 L132 200 L68 200 Z" fill="#6C5CE7"/>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow" data-animate>Meet the founder</span>
+      <h2 id="founder-title" data-animate>Aden Li</h2>
+      <div class="role" data-animate>Founder &amp; Executive Director — Spudkoo</div>
+      <p data-animate>
+        Aden built the first version of Spudkoo as a high school sophomore after realizing that no app on his own phone was actually helping him use it less. What started as a personal tool became a class project, then a pilot, then a nonprofit. Today Aden leads program design and youth advisory work, focusing on making sure every initiative is shaped by the teens it serves.
+      </p>
+      <p data-animate>
+        He's now studying Computer Science, working on the tooling layer that powers Spudkoo's school dashboards, and training a new generation of peer facilitators. He still uses the Spudkoo Habit Cards himself — and yes, he loses streaks too.
+      </p>
+      <div class="meta-chips" data-animate>
+        <div class="chip">Computer Science student</div>
+        <div class="chip">Youth-led nonprofit founder</div>
+        <div class="chip">Product &amp; program design</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CONTACT ====== -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <span class="eyebrow" data-animate>Get in touch</span>
+      <h2 id="contact-title" data-animate>Bring Spudkoo to your school, district, or community.</h2>
+      <p data-animate>
+        We work with school counselors, librarians, after-school programs, faith communities, and parent groups. Send us a note — tell us a little about who you serve, and we'll get back within a few business days with a tailored program plan.
+      </p>
+      <div class="email-box" data-animate>
+        <div class="ic">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg>
+        </div>
+        hello@spudkoo.org
+      </div>
+    </div>
+
+    <form class="contact-form" id="contactForm" novalidate data-animate>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" required placeholder="Jamie Rivera">
+        <div class="err">Please tell us your name.</div>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="jamie@school.org">
+        <div class="err">Please enter a valid email address.</div>
+      </div>
+      <div class="field">
+        <label for="role">I'm reaching out as…</label>
+        <select id="role" name="role">
+          <option>Educator or school staff</option>
+          <option>Parent or guardian</option>
+          <option>Teen or student</option>
+          <option>Funder or community partner</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">What's on your mind?</label>
+        <textarea id="message" name="message" required placeholder="A few sentences about your school, group, or question."></textarea>
+        <div class="err">Share a few details so we can respond well.</div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send message</button>
+    </form>
+  </div>
+</section>
+
+<!-- ====== DONATE ====== -->
+<section class="donate-section" id="donate" aria-labelledby="donate-title">
+  <div class="container donate-grid">
+    <div>
+      <span class="eyebrow" data-animate>Support the work</span>
+      <h2 id="donate-title" data-animate>Help us put a Spudkoo program in <span>every</span> school that asks.</h2>
+      <p class="lede" data-animate>
+        Spudkoo is youth-led and donor-supported. Every dollar funds peer-facilitator training, printed habit cards delivered free to classrooms, and stipends for the teens designing our next programs. Schools never pay to participate — your contribution keeps it that way.
+      </p>
+      <div data-animate>
+        <svg width="100%" height="80" viewBox="0 0 600 80" aria-hidden="true">
+          <defs>
+            <linearGradient id="give" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#FF5A8C"/>
+              <stop offset="1" stop-color="#FFB547"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 60 Q150 0 300 40 T600 30" stroke="url(#give)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="300" cy="40" r="6" fill="#FF5A8C"/>
+          <circle cx="600" cy="30" r="6" fill="#FFB547"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="donate-card" data-animate class="delay-1">
+      <h3>Make a one-time gift</h3>
+      <p class="sub">Pick an amount or enter your own.</p>
+      <div class="amount-row" role="group" aria-label="Donation amount">
+        <button type="button" class="amount" data-amt="25">$25</button>
+        <button type="button" class="amount active" data-amt="50">$50</button>
+        <button type="button" class="amount" data-amt="100">$100</button>
+        <button type="button" class="amount" data-amt="250">$250</button>
+      </div>
+      <div class="field custom-amount">
+        <label for="customAmt">Or a custom amount</label>
+        <input type="number" id="customAmt" min="1" placeholder="Enter amount in USD">
+      </div>
+      <button type="button" class="btn btn-donate" id="donateBtn">
+        Continue
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/></svg>
+      </button>
+      <div class="donate-perks">
+        <div class="row"><span class="check">✓</span> $25 puts a habit-card deck in a classroom</div>
+        <div class="row"><span class="check">✓</span> $100 trains a peer facilitator for a semester</div>
+        <div class="row"><span class="check">✓</span> $250 funds an entire school pilot</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#home">
+          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="3" y="3" width="42" height="42" rx="13" fill="url(#bgrad)"/>
+            <circle cx="18" cy="22" r="4" fill="#fff"/>
+            <circle cx="30" cy="22" r="4" fill="#fff"/>
+            <path d="M16 31 Q24 38 32 31" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          </svg>
+          Spudkoo
+        </a>
+        <p style="margin-top:14px;max-width:340px">A youth-led nonprofit helping teens build healthy device habits and reclaim their attention.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#evolution">About Us</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#impact">Impact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Connect</h5>
+        <ul>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#donate">Donate</a></li>
+          <li><a href="mailto:hello@spudkoo.org">hello@spudkoo.org</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="yr"></span> Spudkoo. A youth-led nonprofit.</span>
+      <span>Built with care by teens, for teens.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ====== TOAST + MODAL ====== -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <div class="ic">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l4 4L19 6"/></svg>
+  </div>
+  <span id="toastMsg">Message sent — we'll get back soon.</span>
+</div>
+
+<div class="modal-back" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="heart">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/></svg>
+    </div>
+    <h3 id="modalTitle">Thank you, friend.</h3>
+    <p id="modalAmount">Your $50 gift will fund offline-habit work in real classrooms. Watch your inbox — we'll follow up with where it went.</p>
+    <button type="button" class="btn btn-primary" id="modalClose">You're welcome here</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* === Smooth scroll polyfill (lightweight) === */
+  function smoothScrollTo(targetY, duration){
+    if ('scrollBehavior' in document.documentElement.style) {
+      window.scrollTo({top: targetY, behavior: 'smooth'});
+      return;
+    }
+    var startY = window.pageYOffset;
+    var diff = targetY - startY;
+    var start;
+    function step(ts){
+      if (!start) start = ts;
+      var t = Math.min((ts - start) / duration, 1);
+      var ease = t < .5 ? 2*t*t : -1 + (4 - 2*t) * t;
+      window.scrollTo(0, startY + diff * ease);
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* === Nav links: smooth scroll, accounting for sticky nav === */
+  var nav = document.getElementById('nav');
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if (id.length < 2) return;
+      var el = document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      var navH = nav.getBoundingClientRect().height;
+      var y = el.getBoundingClientRect().top + window.pageYOffset - navH + 1;
+      smoothScrollTo(y, 600);
+      // close mobile menu if open
+      nav.classList.remove('menu-open');
+      document.getElementById('navToggle').setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* === Mobile menu === */
+  var toggle = document.getElementById('navToggle');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('menu-open');
+    toggle.setAttribute('aria-expanded', open ? 'true':'false');
+  });
+
+  /* === Intersection Observer animations w/ fallback === */
+  var animEls = document.querySelectorAll('[data-animate]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, {threshold: .12, rootMargin: '0px 0px -40px 0px'});
+    animEls.forEach(function(el){ io.observe(el); });
+  } else {
+    animEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* === Founder image runtime check === */
+  var portrait = document.getElementById('founderPortrait');
+  var probe = new Image();
+  probe.onload = function(){
+    var img = document.createElement('img');
+    img.src = 'assets/founder.png';
+    img.alt = 'Aden Li, founder of Spudkoo';
+    portrait.querySelector('.avatar-svg')?.remove();
+    portrait.appendChild(img);
+  };
+  probe.onerror = function(){ /* keep inline SVG avatar */ };
+  probe.src = 'assets/founder.png';
+
+  /* === Contact form === */
+  var form = document.getElementById('contactForm');
+  var toast = document.getElementById('toast');
+  var toastMsg = document.getElementById('toastMsg');
+
+  function showToast(text){
+    toastMsg.textContent = text || 'Message sent — we’ll get back soon.';
+    toast.classList.add('show');
+    setTimeout(function(){ toast.classList.remove('show'); }, 3600);
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ok = true;
+    [['name', function(v){ return v.trim().length >= 2; }],
+     ['email', function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }],
+     ['message', function(v){ return v.trim().length >= 5; }]
+    ].forEach(function(pair){
+      var input = document.getElementById(pair[0]);
+      var field = input.closest('.field');
+      if (!pair[1](input.value)){
+        field.classList.add('invalid'); ok = false;
+      } else {
+        field.classList.remove('invalid');
+      }
+    });
+    if (!ok) return;
+    showToast('Thanks! Your message is on its way to the Spudkoo team.');
+    form.reset();
+  });
+
+  /* clear invalid on input */
+  ['name','email','message'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', function(){ el.closest('.field').classList.remove('invalid'); });
+  });
+
+  /* === Donate flow === */
+  var amount = 50;
+  var amountBtns = document.querySelectorAll('.amount');
+  var custom = document.getElementById('customAmt');
+  amountBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      amountBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      amount = parseInt(btn.dataset.amt, 10);
+      custom.value = '';
+    });
+  });
+  custom.addEventListener('input', function(){
+    var v = parseInt(custom.value, 10);
+    if (v > 0){
+      amount = v;
+      amountBtns.forEach(function(b){ b.classList.remove('active'); });
+    }
+  });
+
+  var modal = document.getElementById('donateModal');
+  var modalAmount = document.getElementById('modalAmount');
+  document.getElementById('donateBtn').addEventListener('click', function(){
+    if (!amount || amount <= 0) return;
+    modalAmount.innerHTML = 'Your <strong>$' + amount + '</strong> gift will fund offline-habit work in real classrooms. Watch your inbox — we’ll follow up with where it went.';
+    modal.classList.add('show');
+  });
+  document.getElementById('modalClose').addEventListener('click', function(){ modal.classList.remove('show'); });
+  modal.addEventListener('click', function(e){ if (e.target === modal) modal.classList.remove('show'); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') modal.classList.remove('show');
+  });
+
+  /* === Footer year === */
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
